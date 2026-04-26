@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assessoria Morato | As Brabas da Feirinha</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --pink-hot: #ff007f;
+            --purple-neon: #9d00ff;
+            --black: #000000;
+            --yellow-neon: #ccff00;
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--black);
+            color: var(--white);
+            line-height: 1.4;
+        }
+
+        h1, h2, h3 { font-family: 'Bangers', cursive; letter-spacing: 2px; }
+
+        .container { width: 90%; max-width: 1200px; margin: auto; padding: 60px 0; }
+
+        /* Header */
+        header {
+            background: linear-gradient(90deg, var(--pink-hot), var(--purple-neon));
+            padding: 15px 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(255, 0, 127, 0.4);
+        }
+
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.8rem; color: var(--white); text-shadow: 2px 2px var(--black); }
+
+        /* Hero Section - IMAGEM ALTERADA */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.5)), 
+                        url('hero.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border-bottom: 5px solid var(--yellow-neon);
+        }
+
+        .hero-content h1 { font-size: 5rem; color: var(--yellow-neon); text-shadow: 4px 4px var(--pink-hot); line-height: 0.9; margin-bottom: 20px; }
+        .hero-content p { font-size: 1.5rem; font-weight: 900; text-transform: uppercase; margin-bottom: 30px; }
+
+        .btn-whats {
+            background: var(--yellow-neon);
+            color: var(--black);
+            padding: 20px 40px;
+            text-decoration: none;
+            font-weight: 900;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            display: inline-block;
+            transition: 0.3s;
+            box-shadow: 0 0 20px var(--yellow-neon);
+        }
+        .btn-whats:hover { transform: scale(1.1) rotate(-2deg); background: var(--white); }
+
+        /* Live Section */
+        .live-status {
+            background: var(--pink-hot);
+            padding: 40px 0;
+            text-align: center;
+            transform: skewY(-2deg);
+            margin: 40px 0;
+        }
+        .live-status div { transform: skewY(2deg); }
+        .live-status h2 { font-size: 3rem; color: var(--black); }
+
+        /* Cards de Serviços */
+        .grid-servicos { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 40px; }
+        .card {
+            background: #111;
+            padding: 30px;
+            border: 3px solid var(--purple-neon);
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+        .card:hover { border-color: var(--pink-hot); transform: translateY(-10px); }
+        .card h3 { font-size: 2rem; color: var(--pink-hot); margin-bottom: 15px; }
+
+        /* Gallery - FOTOS ALTERADAS PARA ESTILO MAIS OUSADO */
+        .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; padding: 10px; }
+        .gallery img { width: 100%; height: 350px; object-fit: cover; border: 2px solid var(--pink-hot); transition: 0.3s; }
+        .gallery img:hover { filter: brightness(1.2); transform: scale(0.98); }
+
+        /* Envios e Pagamento */
+        .logistica { background: var(--purple-neon); color: var(--white); }
+        .logistica h2 { font-size: 3rem; margin-bottom: 30px; text-align: center; }
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        .info-item { background: rgba(0,0,0,0.3); padding: 30px; border-radius: 15px; }
+        .info-item ul { list-style: none; font-size: 1.2rem; }
+        .info-item li { margin-bottom: 10px; border-bottom: 1px dashed var(--pink-hot); padding-bottom: 5px; }
+
+        /* Footer */
+        footer { text-align: center; padding: 80px 5%; background: var(--black); border-top: 5px solid var(--pink-hot); }
+        .footer-logo { font-size: 3rem; color: var(--pink-hot); margin-bottom: 10px; }
+        .insta-btn { color: var(--yellow-neon); text-decoration: none; font-weight: bold; font-size: 1.2rem; }
+
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 3rem; }
+            .info-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">MORATO ASSESSORIA</div>
+            <div style="font-weight: 900; color: var(--yellow-neon);">O BRÁS É NOSSO!</div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>OS LOOKS MAIS PESADOS DO BRÁS</h1>
+            <p>Sua loja cheia das novidades da Feirinha da Madrugada!</p>
+            <a href="https://wa.me/5511975258256" class="btn-whats" target="_blank">CHAMAR NO WHATS</a>
+        </div>
+    </section>
+
+    <section class="live-status">
+        <div>
+            <h2>🔥 FAZEMOS LIVES AO VIVO NAS BANCAS! 🔥</h2>
+            <p style="font-weight: 900; text-transform: uppercase;">Você escolhe as peças no vídeo e eu garanto o lacre!</p>
+        </div>
+    </section>
+
+    <section class="container">
+        <div class="grid-servicos">
+            <div class="card">
+                <h3>VÍDEO REAL</h3>
+                <p>Mostro o caimento, o brilho e a qualidade da peça na hora. Sem enganação!</p>
+            </div>
+            <div class="card">
+                <h3>ESTOQUE VIP</h3>
+                <p>Chego cedo na Feirinha pra pegar os melhores conjuntos e vestidos antes de todo mundo.</p>
+            </div>
+            <div class="card">
+                <h3>DESPACHO RÁPIDO</h3>
+                <p>Comprou hoje? Já agilizamos o envio pra mercadoria chegar voando na sua loja.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="gallery">
+        <img src="foto1.jpg">
+        <img src="foto2.jpg">
+        <img src="foto3.jpg">
+        <img src="foto4.jpeg">
+        <img src="foto5.jpg">
+        <img src="foto6.jpg">
+    </div>
+
+    <section class="logistica">
+        <div class="container">
+            <h2>LOGÍSTICA E PAGAMENTO</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <h3 style="color: var(--yellow-neon); margin-bottom: 20px;">COMO RECEBER:</h3>
+                    <ul>
+                        <li>🚀 <strong>ÔNIBUS DE EXCURSÃO:</strong> Entrego direto no box do seu guia.</li>
+                        <li>📦 <strong>CORREIOS:</strong> Sedex ou PAC pra todo Brasil.</li>
+                        <li>🤝 <strong>PRESENCIAL:</strong> Retirada combinada no Brás.</li>
+                    </ul>
+                </div>
+                <div class="info-item">
+                    <h3 style="color: var(--yellow-neon); margin-bottom: 20px;">COMO PAGAR:</h3>
+                    <ul>
+                        <li>💸 <strong>PIX:</strong> Rápido e prático pra segurar a mercadoria.</li>
+                        <li>💳 <strong>CARTÃO:</strong> Link de pagamento pra parcelar seu estoque.</li>
+                        <li>🏦 <strong>TRANSFERÊNCIA:</strong> Todas as contas disponíveis.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-logo">MORATO LUXO & OSTENTAÇÃO</div>
+        <p>Atendimento exclusivo para lojistas que querem vender muito!</p>
+        <br>
+        <a href="https://wa.me/5511975258256" class="btn-whats" target="_blank">ME CHAMA NO WHATSAPP: (11) 97525-8256</a>
+        <br><br>
+        <p style="font-size: 0.8rem; opacity: 0.6;">© 2026 Assessoria Morato - Brás, SP.</p>
+    </footer>
+
+    <script>
+        // Efeito de scroll suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Alerta de Live (Simulação de Urgência)
+        window.onload = function() {
+            console.log("Assessoria Morato Online e Pronta pro Brás!");
+        };
+    </script>
+</body>
+</html>
